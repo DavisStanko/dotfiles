@@ -15,7 +15,7 @@ alias ls="ls -hN --color=auto --group-directories-first" # Human readable. Print
 alias grep="grep --color=auto" # Colorized
 
 # Personal.
-alias lab="ssh davis@100.79.206.75"
+alias lab="ssh davis@debian.local"
 
 # Backup my files to a specified dir. Transfer modification times. Recursive. Compress. Partial transfer. Keep permissions. Exclude replaceable folders due to drive size. Remove deleted files.
 backup() {
@@ -44,7 +44,8 @@ alias '??'='gh copilot -i'
 alias 'agy'='agy --dangerously-skip-permissions'
 # Youtube dowloader
 alias yt="yt-dlp -i --no-playlist" # Ignore errors.
-alias yta="yt -x --no-playlist --audio-format mp3 --audio-quality 0 --embed-thumbnail --output \"%(title)s.mp3\""
+alias yta="yt -x --no-playlist --audio-format mp3 --audio-quality 0 --embed-thumbnail -o \"%(title)s.%(ext)s\""
+alias ytac="yta --split-chapters -o \"chapter:%(title)s - %(section_number)02d - %(section_title)s.%(ext)s\""
 # Sort directories by size
 alias sortsize="du -h --max-depth=1 | sort -h"
 # Return the number of files in each subdirectory sorted
