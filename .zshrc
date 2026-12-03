@@ -64,3 +64,6 @@ preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 
 # Link to syntax highlighting:
 source ~/.config/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+
+# opencode
+export PATH=/home/davis/.opencode/bin:$PATH
