@@ -15,7 +15,7 @@ alias ls="ls -hN --color=auto --group-directories-first" # Human readable. Print
 alias grep="grep --color=auto" # Colorized
 
 # Personal.
-alias lab="ssh davis@debian.local"
+alias lab="ssh davis@10.0.4.5"
 
 # Backup my files to a specified dir. Transfer modification times. Recursive. Compress. Partial transfer. Keep permissions. Exclude replaceable folders due to drive size. Remove deleted files.
 backup() {
