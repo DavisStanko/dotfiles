@@ -67,22 +67,36 @@ vi() {
 
 # generate playlist files
 playlist() {
-    songs_directory="$HOME/music/songs"
-    playlist_directory="$HOME/music/playlists"
+    local songs_directory="$HOME/music/songs"
+    local playlist_directory="$HOME/music/playlists"
 
-    # Iterate over each subdirectory in the songs directory
+    mkdir -p "$playlist_directory"
+
     for dir in "$songs_directory"/*; do
-        # Extract the directory name
-        directory_name=$(basename "$dir")
+        [ -d "$dir" ] || continue
 
-        # Create the playlist file path
-        playlist_file="${playlist_directory}/${directory_name}.m3u"
+        local directory_name="$(basename "$dir")"
+        local playlist_file="${playlist_directory}/${directory_name}.m3u"
 
-        # Use find command to locate all MP3 files in the current directory and its subdirectories
-        find "$dir" -type f -name "*.mp3" > "$playlist_file"
+        # Collect MP3s once (null-delimited for filenames with spaces/quotes)
+        local -a files
+        files=()
+        while IFS= read -r -d '' file; do
+            files+=("$file")
+        done < <(find "$dir" -type f -name "*.mp3" -print0 | sort -z)
+
+        if (( ${#files[@]} > 0 )); then
+            # Tag only untagged tracks; track-level only so mood/genre folders aren't treated as albums
+            rsgain custom -s i -S "${files[@]}"
+            printf '%s\n' "${files[@]}" > "$playlist_file"
+        else
+            : > "$playlist_file"
+        fi
 
         echo "Playlist file '${playlist_file}' created successfully."
     done
+
+    command -v mpc >/dev/null 2>&1 && mpc update >/dev/null 2>&1
 }
 
 export PATH="$HOME/.npm-global/bin:$PATH"
